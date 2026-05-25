@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1200px;
+    height: 500px;
+    overflow: hidden;
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d1b1b 100%);
+    display: flex;
+    flex-direction: column;
+    padding: 40px 52px;
+    position: relative;
+  }
+
+  /* 배경 그리드 */
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,101,101,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,101,101,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* 헤더 영역 */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 10;
+  }
+  .header-badge {
+    background: linear-gradient(90deg, #c53030, #e53e3e);
+    border-radius: 6px;
+    padding: 4px 14px;
+    font-size: 13px;
+    color: white;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .header-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+  .header-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(245,101,101,0.4), transparent);
+  }
+
+  /* 카드 그리드 */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    position: relative;
+    z-index: 10;
+    flex: 1;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 좌측 경고 보더 */
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .card:nth-child(1)::before { background: #fc8181; }
+  .card:nth-child(2)::before { background: #f6ad55; }
+  .card:nth-child(3)::before { background: #fc8181; }
+  .card:nth-child(4)::before { background: #f6ad55; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-icon {
+    font-size: 26px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: #a0aec0;
+    line-height: 1.65;
+    font-weight: 300;
+    flex: 1;
+  }
+
+  .card-warning {
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .card:nth-child(1) .card-warning { color: #fc8181; }
+  .card:nth-child(2) .card-warning { color: #f6ad55; }
+  .card:nth-child(3) .card-warning { color: #fc8181; }
+  .card:nth-child(4) .card-warning { color: #f6ad55; }
+
+  .warning-icon {
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <div class="header">
+    <div class="header-badge">CAUTION</div>
+    <div class="header-title">Claude 사용 시 주의사항</div>
+    <div class="header-line"></div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🚫</div>
+        <div class="card-title">이미지 생성 불가</div>
+      </div>
+      <div class="card-desc">ChatGPT(DALL-E)·Gemini(Imagen)와 달리 이미지 생성을 지원하지 않습니다. 이미지 작업이 많은 분들은 별도 도구 병행이 필요합니다.</div>
+      <div class="card-warning"><span class="warning-icon">⚠</span> 타 도구 병행 필요</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">실시간 검색 미탑재</div>
+      </div>
+      <div class="card-desc">기본 플랜에서 실시간 웹 검색이 지원되지 않습니다. 최신 뉴스·실시간 데이터 접근에 제한이 있으며 Gemini 대비 불편함이 있습니다.</div>
+      <div class="card-warning"><span class="warning-icon">⚠</span> 최신 정보 제한</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">💸</div>
+        <div class="card-title">비용 초과 주의</div>
+      </div>
+      <div class="card-desc">Claude Code·Max 플랜 실제 비용이 예상을 크게 초과할 수 있습니다. 한 CTO는 4개월 만에 연간 AI 예산을 소진한 사례가 있습니다. API v4.7부터 토큰 수 약 1.5배 증가.</div>
+      <div class="card-warning"><span class="warning-icon">⚠</span> 사용량 모니터링 필수</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">안정성 이슈</div>
+      </div>
+      <div class="card-desc">2026년 2~4월 가동률 98%대로 하락, 3시간 접속 장애 발생 사례가 있습니다. 캐싱 불안정으로 인한 과다 청구 사례도 보고되어 주기적 확인이 필요합니다.</div>
+      <div class="card-warning"><span class="warning-icon">⚠</span> 업무 의존 시 리스크</div>
+    </div>
+  </div>
+</body>
+</html>

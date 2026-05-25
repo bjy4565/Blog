@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1200px;
+    height: 600px;
+    overflow: hidden;
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    display: flex;
+    flex-direction: column;
+    padding: 44px 52px;
+    position: relative;
+  }
+
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(102,126,234,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(102,126,234,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* 헤더 */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 10;
+  }
+  .header-badge {
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 6px;
+    padding: 4px 14px;
+    font-size: 13px;
+    color: white;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .header-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+  .header-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(102,126,234,0.4), transparent);
+  }
+
+  /* 비교 테이블 */
+  .table-wrap {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    flex: 1;
+  }
+
+  /* 헤더 행 */
+  thead th {
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+  }
+
+  thead th:first-child {
+    text-align: left;
+    color: #718096;
+    font-size: 13px;
+    font-weight: 400;
+    width: 240px;
+  }
+
+  .th-claude {
+    color: #a78bfa;
+    background: rgba(102,126,234,0.1);
+    border-radius: 10px 10px 0 0;
+    border-top: 3px solid #667eea;
+    position: relative;
+  }
+  .th-claude .ai-label { font-size: 20px; margin-bottom: 2px; }
+  .th-recommended {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 10px;
+    color: white;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .th-chatgpt { color: #68d391; }
+  .th-chatgpt .ai-label { font-size: 20px; margin-bottom: 2px; }
+  .th-gemini { color: #f6ad55; }
+  .th-gemini .ai-label { font-size: 20px; margin-bottom: 2px; }
+
+  /* 데이터 행 */
+  tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  tbody td {
+    padding: 22px 20px;
+    font-size: 14px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  tbody td:first-child {
+    text-align: left;
+    color: #e2e8f0;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .td-icon {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* 점수 셀 */
+  .score-best {
+    color: #68d391;
+    font-weight: 700;
+    font-size: 15px;
+    background: rgba(104,211,145,0.08);
+    border-radius: 8px;
+  }
+  .score-good {
+    color: #f6ad55;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .score-ok {
+    color: #fc8181;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+  .score-na {
+    color: #4a5568;
+    font-size: 13px;
+  }
+
+  /* Claude 컬럼 강조 */
+  .claude-col {
+    background: rgba(102,126,234,0.06);
+  }
+
+  /* 행 아이콘 */
+  .row-icon {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 18px;
+  }
+
+  tbody tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <div class="header">
+    <div class="header-badge">COMPARISON</div>
+    <div class="header-title">AI 어시스턴트 비교</div>
+    <div class="header-line"></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th class="th-claude">
+            <div class="th-recommended">추천</div>
+            <div class="ai-label">🤖</div>
+            Claude
+          </th>
+          <th class="th-chatgpt">
+            <div class="ai-label">💬</div>
+            ChatGPT
+          </th>
+          <th class="th-gemini">
+            <div class="ai-label">✨</div>
+            Gemini
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="row-icon">💻</span>글쓰기 · 코딩</td>
+          <td class="claude-col score-best">★★★ 최상</td>
+          <td class="score-good">★★☆ 우수</td>
+          <td class="score-ok">★☆☆ 양호</td>
+        </tr>
+        <tr>
+          <td><span class="row-icon">🔎</span>실시간 정보</td>
+          <td class="claude-col score-na">△ 제한적</td>
+          <td class="score-good">★★☆ 우수</td>
+          <td class="score-best">★★★ 최상</td>
+        </tr>
+        <tr>
+          <td><span class="row-icon">🖼️</span>이미지 생성</td>
+          <td class="claude-col score-na">✕ 미지원</td>
+          <td class="score-good">DALL-E 포함</td>
+          <td class="score-best">★★★ 최상</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

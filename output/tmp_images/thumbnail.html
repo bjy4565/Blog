@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* 배경 장식 원 */
+  .bg-circle-1 {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(102,126,234,0.15) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+  }
+  .bg-circle-2 {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(118,75,162,0.12) 0%, transparent 70%);
+    bottom: -50px;
+    left: -50px;
+  }
+
+  /* 그리드 라인 배경 */
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(102,126,234,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(102,126,234,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px;
+  }
+
+  /* 상단 배지 */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(102,126,234,0.2);
+    border: 1px solid rgba(102,126,234,0.4);
+    border-radius: 50px;
+    padding: 10px 24px;
+    margin-bottom: 48px;
+  }
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #667eea;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .badge-text {
+    font-size: 20px;
+    color: #a0aec0;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+
+  /* 메인 타이틀 */
+  .main-title {
+    font-size: 96px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .main-title .highlight {
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* 서브 타이틀 */
+  .sub-title {
+    font-size: 32px;
+    color: #a0aec0;
+    font-weight: 300;
+    margin-bottom: 64px;
+    letter-spacing: 0.02em;
+  }
+
+  /* 태그 목록 */
+  .tags {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 20px;
+    color: #cbd5e0;
+    font-weight: 400;
+  }
+
+  /* 우측 하단 코드 심볼 */
+  .code-symbol {
+    position: absolute;
+    bottom: 60px;
+    right: 70px;
+    font-size: 120px;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    color: rgba(102,126,234,0.15);
+    line-height: 1;
+    z-index: 5;
+    user-select: none;
+  }
+
+  /* 좌측 상단 장식 */
+  .corner-deco {
+    position: absolute;
+    top: 50px;
+    left: 60px;
+    z-index: 5;
+  }
+  .corner-deco .line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, transparent);
+    margin-bottom: 8px;
+    border-radius: 2px;
+  }
+  .corner-deco .line:nth-child(2) { width: 40px; }
+  .corner-deco .line:nth-child(3) { width: 20px; }
+
+  /* Anthropic 브랜드 */
+  .brand {
+    position: absolute;
+    bottom: 68px;
+    left: 70px;
+    font-size: 18px;
+    color: rgba(160,174,192,0.5);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="bg-circle-1"></div>
+  <div class="bg-circle-2"></div>
+
+  <div class="corner-deco">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <div class="container">
+    <div class="badge">
+      <div class="badge-dot"></div>
+      <span class="badge-text">솔직한 장단점 정리</span>
+    </div>
+
+    <div class="main-title">
+      <span class="highlight">Claude</span><br>
+      사용 후기
+    </div>
+
+    <div class="sub-title">코딩·글쓰기에 최적화된 AI</div>
+
+    <div class="tags">
+      <span class="tag"># 코딩</span>
+      <span class="tag"># 글쓰기</span>
+      <span class="tag"># 장문 처리</span>
+      <span class="tag"># AI 비교</span>
+    </div>
+  </div>
+
+  <div class="code-symbol">&lt;/&gt;</div>
+  <div class="brand">Anthropic · 2026</div>
+</body>
+</html>

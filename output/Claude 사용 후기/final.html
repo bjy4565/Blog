@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude 사용 후기 — 코딩·글쓰기에 최적화된 AI, 솔직한 장단점 정리</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #f7f8fa;
+      margin: 0;
+      padding: 40px 16px 80px;
+      font-family: 'Noto Sans KR', -apple-system, sans-serif;
+      color: #1a1a1a;
+      line-height: 1.8;
+    }
+    .post {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 48px 48px 64px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #111;
+      margin: 0 0 32px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111;
+      margin: 40px 0 16px;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #222;
+      margin: 28px 0 10px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111;
+      margin: 40px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid #667eea;
+    }
+    p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #333;
+      margin: 0 0 16px;
+    }
+    code {
+      font-family: 'Fira Code', 'Consolas', monospace;
+      background: #f0f2ff;
+      color: #4a5ab0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #f0f0f0;
+      margin: 36px 0;
+    }
+    figure {
+      margin: 28px 0;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    figcaption {
+      font-size: 13px;
+      color: #999;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .tags {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      display: inline-block;
+      background: #f0f2ff;
+      color: #667eea;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    strong {
+      font-weight: 700;
+      color: #111;
+    }
+    blockquote {
+      border-left: 4px solid #667eea;
+      margin: 24px 0;
+      padding: 16px 20px;
+      background: #f8f8ff;
+      border-radius: 0 8px 8px 0;
+      color: #444;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 15px;
+    }
+    th {
+      background: #f0f2ff;
+      color: #333;
+      font-weight: 700;
+      padding: 10px 14px;
+      text-align: left;
+      border: 1px solid #e0e0e0;
+    }
+    td {
+      padding: 10px 14px;
+      border: 1px solid #e0e0e0;
+      color: #444;
+    }
+    tr:nth-child(even) td {
+      background: #fafafa;
+    }
+    ul, ol {
+      padding-left: 24px;
+      margin: 0 0 16px;
+    }
+    li {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #333;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <article class="post">
+
+    <h1>Claude 사용 후기 — 코딩·글쓰기에 최적화된 AI, 솔직한 장단점 정리</h1>
+
+    <figure>
+      <img src="./images/thumbnail.png" alt="Claude 대표 이미지" loading="lazy">
+      <figcaption>Claude 대표 이미지</figcaption>
+    </figure>
+
+    <p>안녕하세요 :)<br>
+    오늘은 Claude 사용 후기에 대해 이야기해보려고 합니다.<br>
+    AI 어시스턴트가 넘쳐나는 요즘, 어떤 도구를 선택해야 할지 고민되시는 분들이 정말 많으실 것입니다.<br>
+    저는 Claude를 실제로 써보면서 느낀 장단점을 솔직하게 정리해 보았습니다.</p>
+
+    <hr>
+
+    <h2>Claude란 어떤 AI인가요?</h2>
+
+    <p>Claude는 Anthropic이 개발한 AI 어시스턴트입니다.<br>
+    2026년 현재 엔터프라이즈 LLM 시장 점유율 32%로 1위를 차지하고 있으며, Anthropic의 기업가치는 $3,800억, 연간 반복 매출(ARR)은 $300억에 달합니다.<br>
+    현재 모델 라인업은 Opus 4.7, Sonnet 4.6, Haiku 4.5로 구성되어 있으며, 최대 100만 토큰의 컨텍스트 윈도우를 지원합니다.</p>
+
+    <hr>
+
+    <h2>Claude 주요 강점 — 이런 분들께 특히 잘 맞습니다</h2>
+
+    <figure>
+      <img src="./images/body-1.png" alt="Claude 코딩 강점" loading="lazy">
+      <figcaption>Claude 코딩 강점</figcaption>
+    </figure>
+
+    <h3>1. 코딩 — 업계 최고 수준</h3>
+
+    <p>코딩 작업을 주로 하시는 분들이라면 Claude를 강력히 추천합니다.<br>
+    복잡한 멀티파일 리팩토링, 디버깅 작업에서 경쟁 모델을 앞서는 벤치마크를 기록하고 있습니다.<br>
+    특히 Claude Code는 "가장 유능한 에이전틱 코딩 도구"로 평가받고 있으며, ChatGPT 대비 코드 리팩토링 결과가 간결하고 불필요한 코드가 적다는 점이 실사용자 사이에서 좋은 평가를 받고 있습니다.</p>
+
+    <h3>2. 글쓰기 — AI 티가 덜 나는 자연스러운 문체</h3>
+
+    <p>글쓰기 결과물의 자연스러움을 중요하게 여기시는 분들께 Claude는 확실히 강점을 발휘합니다.<br>
+    "현재 사용 가능한 범용 어시스턴트 중 최고의 글쓰기 품질"이라는 평가를 받을 만큼, AI 특유의 어색함이 적습니다.<br>
+    스타일 지시를 정밀하게 따르기 때문에 블로그, 보고서, 마케팅 카피 등 다양한 용도로 활용하기 좋습니다.</p>
+
+    <h3>3. 장문 처리 — 긴 대화에서 맥락을 잃지 않습니다</h3>
+
+    <p>100만 토큰이라는 방대한 컨텍스트 윈도우 덕분에, 긴 대화에서도 이전 맥락을 정확히 유지합니다.<br>
+    생각보다 많은 AI 도구들이 대화가 길어지면 앞 내용을 잊어버리는 문제가 있는데, Claude는 이 부분에서 확실히 안정적입니다.<br>
+    반복 설명 없이 작업을 이어갈 수 있어 작업 효율이 크게 올라갑니다.</p>
+
+    <h3>4. 시각화 — 2026년 3월부터 새로 추가된 기능</h3>
+
+    <p>2026년 3월부터 플로우차트, 데이터차트, 타임라인, 다이어그램 생성이 가능해졌습니다.<br>
+    보고서나 기획서를 작성하시는 분들에게 유용한 기능으로, 텍스트 설명만으로 시각 자료를 즉시 생성할 수 있습니다.</p>
+
+    <h3>5. Cowork — 코딩 없이 업무 자동화</h3>
+
+    <p>2026년 1월에 출시된 Cowork는 코딩 없이 파일 관리, 문서 작성, 자동화가 가능한 GUI 도구입니다.<br>
+    1인 사업자도 Claude Skills와 Cowork를 활용해 업무 자동화에 성공한 사례가 다수 있습니다.<br>
+    전반적으로 비개발자도 쉽게 활용할 수 있는 방향으로 발전하고 있다는 점이 긍정적입니다.</p>
+
+    <hr>
+
+    <h2>Claude 단점 — 솔직하게 말씀드립니다</h2>
+
+    <figure>
+      <img src="./images/body-2.png" alt="Claude 주의사항" loading="lazy">
+      <figcaption>Claude 주의사항</figcaption>
+    </figure>
+
+    <h3>1. 이미지 생성 불가</h3>
+
+    <p>이미지 생성이 필요하신 분들에게는 아쉬운 부분입니다.<br>
+    ChatGPT는 DALL-E를, Gemini는 Imagen을 내장하고 있지만 Claude는 이미지 생성을 지원하지 않습니다.<br>
+    텍스트와 코딩 작업만으로 충분하신 분들은 상관없지만, 이미지 작업이 많은 분들이라면 다른 도구를 병행해야 합니다.</p>
+
+    <h3>2. 실시간 웹 검색 미탑재</h3>
+
+    <p>최신 정보가 필요하신 분들은 기본 플랜에서 제한을 느끼실 수 있습니다.<br>
+    실시간 웹 검색이 기본으로 탑재되어 있지 않아, 최신 뉴스나 실시간 데이터 접근에 제한이 있습니다.<br>
+    Gemini가 Google 생태계와 연동되어 실시간 정보에 강한 것과 비교하면 생각보다 불편함을 느끼는 상황이 생길 수 있습니다.</p>
+
+    <h3>3. 비용 문제 — 예상보다 많이 나올 수 있습니다</h3>
+
+    <p>Claude Code와 Max 플랜의 실제 운영 비용이 예상을 크게 초과할 수 있다는 점은 반드시 확인하셔야 합니다.<br>
+    실제로 한 기업의 CTO는 4개월 만에 연간 AI 예산을 모두 소진한 사례를 공개하기도 했습니다.<br>
+    또한 API의 경우 4.7 버전부터 토크나이저가 변경되어 실질 토큰 수가 약 1.5배 증가했는데, 이는 실질적인 가격 인상 효과로 이어질 수 있습니다.</p>
+
+    <h3>4. 안정성 이슈</h3>
+
+    <p>2026년 2~4월 사이 가동률이 98%대로 하락하고, 3시간 접속 장애가 발생한 사례도 있었습니다.<br>
+    업무 의존도가 높은 분들에게는 무시할 수 없는 리스크입니다.<br>
+    캐싱 불안정으로 과다 청구가 발생한 사례도 보고되었으므로, 사용량을 주기적으로 확인하는 습관이 필요합니다.</p>
+
+    <hr>
+
+    <h2>ChatGPT·Gemini와 비교하면 어떨까요?</h2>
+
+    <figure>
+      <img src="./images/body-3.png" alt="AI 비교" loading="lazy">
+      <figcaption>AI 비교</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>Claude</th>
+          <th>ChatGPT</th>
+          <th>Gemini</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>글쓰기·코딩</td>
+          <td>최상</td>
+          <td>우수</td>
+          <td>양호</td>
+        </tr>
+        <tr>
+          <td>실시간 정보</td>
+          <td>제한적</td>
+          <td>우수</td>
+          <td>최상</td>
+        </tr>
+        <tr>
+          <td>이미지 생성</td>
+          <td>불가</td>
+          <td>DALL-E 포함</td>
+          <td>최상</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>간단히 정리하면 다음과 같습니다.</p>
+
+    <ul>
+      <li><strong>글쓰기·코딩·장문 분석</strong>이 주요 업무인 분들 → Claude</li>
+      <li><strong>범용으로 두루 활용</strong>하고 싶으신 분들 → ChatGPT</li>
+      <li><strong>Google 생태계 연동·멀티모달</strong>이 중요한 분들 → Gemini</li>
+    </ul>
+
+    <p>저는 코딩과 글쓰기 비중이 높은 편이라 Claude가 잘 맞는다고 느꼈습니다.<br>
+    하지만 이미지 작업이나 실시간 정보 검색이 필요한 경우에는 다른 도구를 함께 쓰게 됩니다.</p>
+
+    <hr>
+
+    <h2>요금제 안내 — 어떤 플랜이 맞을까요?</h2>
+
+    <figure>
+      <img src="./images/body-4.png" alt="Claude 요금제" loading="lazy">
+      <figcaption>Claude 요금제</figcaption>
+    </figure>
+
+    <p>Claude의 요금제는 다음과 같이 구성되어 있습니다.</p>
+
+    <ol>
+      <li><strong>Free (무료)</strong> — 하루 15~40회 대화 후 제한. 처음 써보시는 분들에게 적합합니다.</li>
+      <li><strong>Pro — 월 $20 (약 29,000원)</strong> — 무료 대비 약 5배 사용량. 개인 사용자에게 가장 인기 있는 플랜입니다.</li>
+      <li><strong>Max 5x — 월 $100</strong> — Pro의 5배 사용량. 사용량이 많은 전문가 분들에게 적합합니다.</li>
+      <li><strong>Max 20x — 월 $200</strong> — Pro의 20배 사용량. 헤비 유저나 소규모 팀에 적합합니다.</li>
+      <li><strong>Team — 월 $30/인 (최소 5석)</strong> — 팀 단위 협업에 적합한 플랜입니다.</li>
+    </ol>
+
+    <p>연간 결제 시 15% 할인이 적용되므로, 장기 사용을 계획하신 분들은 연간 플랜을 고려해 보시길 권장합니다.<br>
+    다만 앞서 말씀드린 것처럼 Claude Code를 집중적으로 사용하실 분들은 실제 비용이 예상보다 높아질 수 있으니 사용량 모니터링을 꼭 병행하시기 바랍니다.</p>
+
+    <hr>
+
+    <h2>오늘의 Claude 사용 후기 정리</h2>
+
+    <ol>
+      <li><strong>코딩·글쓰기·장문 분석</strong>에서는 현재 최상급 성능을 보여줍니다.</li>
+      <li><strong>이미지 생성과 실시간 검색</strong>은 지원하지 않으므로 필요 시 다른 도구 병행이 필요합니다.</li>
+      <li><strong>비용</strong>은 Pro 플랜까지는 합리적이나, Claude Code·Max 플랜은 실제 사용량을 먼저 파악한 뒤 결정하는 것이 좋습니다.</li>
+      <li><strong>2026년 현재</strong> 엔터프라이즈 시장 점유율 1위를 차지할 만큼 신뢰받는 도구이지만, 안정성 이슈는 아직 완전히 해소되지 않았습니다.</li>
+      <li><strong>Cowork와 시각화 기능</strong> 추가로 비개발자의 활용 범위도 빠르게 넓어지고 있습니다.</li>
+    </ol>
+
+    <p>글쓰기나 코딩 업무 비중이 높으신 분들, 혹은 긴 문서를 자주 다루시는 분들에게 Claude는 확실히 좋은 선택입니다.<br>
+    직접 Free 플랜으로 먼저 경험해 보신 후 업그레이드 여부를 결정하시길 권장합니다.</p>
+
+    <p>오늘 글은 여기까지입니다 :)</p>
+
+    <div class="tags">
+      <span class="tag">#Claude</span>
+      <span class="tag">#클로드사용후기</span>
+      <span class="tag">#AI어시스턴트</span>
+      <span class="tag">#ChatGPT비교</span>
+      <span class="tag">#코딩AI</span>
+      <span class="tag">#글쓰기AI</span>
+      <span class="tag">#Anthropic</span>
+      <span class="tag">#ClaudeCode</span>
+      <span class="tag">#AI도구추천</span>
+      <span class="tag">#생산성도구</span>
+    </div>
+
+  </article>
+</body>
+</html>

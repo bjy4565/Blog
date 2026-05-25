@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1200px;
+    height: 500px;
+    overflow: hidden;
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    display: flex;
+    flex-direction: column;
+    padding: 40px 52px;
+    position: relative;
+  }
+
+  /* 배경 그리드 */
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(102,126,234,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(102,126,234,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* 헤더 영역 */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 10;
+  }
+  .header-badge {
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 6px;
+    padding: 4px 14px;
+    font-size: 13px;
+    color: white;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .header-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+  .header-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(102,126,234,0.4), transparent);
+  }
+
+  /* 카드 그리드 */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    position: relative;
+    z-index: 10;
+    flex: 1;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-top: 3px solid #667eea;
+    border-radius: 12px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s;
+  }
+
+  .card:hover {
+    background: rgba(102,126,234,0.08);
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: #a0aec0;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .card-tag {
+    margin-top: auto;
+    padding-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #667eea;
+    font-weight: 700;
+  }
+  .card-tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #667eea;
+  }
+
+  /* 카드별 색상 변형 */
+  .card:nth-child(1) { border-top-color: #667eea; }
+  .card:nth-child(1) .card-tag { color: #667eea; }
+  .card:nth-child(1) .card-tag::before { background: #667eea; }
+
+  .card:nth-child(2) { border-top-color: #764ba2; }
+  .card:nth-child(2) .card-tag { color: #a78bfa; }
+  .card:nth-child(2) .card-tag::before { background: #a78bfa; }
+
+  .card:nth-child(3) { border-top-color: #4299e1; }
+  .card:nth-child(3) .card-tag { color: #63b3ed; }
+  .card:nth-child(3) .card-tag::before { background: #63b3ed; }
+
+  .card:nth-child(4) { border-top-color: #48bb78; }
+  .card:nth-child(4) .card-tag { color: #68d391; }
+  .card:nth-child(4) .card-tag::before { background: #68d391; }
+
+  .card:nth-child(5) { border-top-color: #ed8936; }
+  .card:nth-child(5) .card-tag { color: #f6ad55; }
+  .card:nth-child(5) .card-tag::before { background: #f6ad55; }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <div class="header">
+    <div class="header-badge">STRENGTHS</div>
+    <div class="header-title">Claude 주요 강점</div>
+    <div class="header-line"></div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <div class="card-title">코딩</div>
+      <div class="card-desc">멀티파일 리팩토링·디버깅에서 업계 최고 수준. Claude Code는 가장 유능한 에이전틱 코딩 도구로 평가받고 있습니다.</div>
+      <div class="card-tag">업계 최고</div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">✍️</div>
+      <div class="card-title">글쓰기</div>
+      <div class="card-desc">AI 티가 덜 나는 자연스러운 문체. 스타일 지시를 정밀하게 따르며 블로그·보고서·카피 등에 최적입니다.</div>
+      <div class="card-tag">최고 품질</div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📄</div>
+      <div class="card-title">장문 처리</div>
+      <div class="card-desc">100만 토큰 컨텍스트 윈도우로 긴 대화에서도 맥락을 정확히 유지. 반복 설명 없이 작업을 이어갈 수 있습니다.</div>
+      <div class="card-tag">100만 토큰</div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <div class="card-title">시각화</div>
+      <div class="card-desc">2026년 3월부터 플로우차트·데이터차트·타임라인·다이어그램 생성 가능. 텍스트만으로 시각 자료를 즉시 생성합니다.</div>
+      <div class="card-tag">2026년 신기능</div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <div class="card-title">Cowork</div>
+      <div class="card-desc">코딩 없이 파일 관리·문서 작성·자동화가 가능한 GUI 도구. 비개발자도 업무 자동화에 쉽게 활용 가능합니다.</div>
+      <div class="card-tag">코딩 불필요</div>
+    </div>
+  </div>
+</body>
+</html>
